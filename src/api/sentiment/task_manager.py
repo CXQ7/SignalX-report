@@ -222,11 +222,14 @@ class TaskManager:
             task = db.query(Task).filter(Task.task_id == task_id).first()
             if not task:
                 return None
+
+            # 将整数状态转换为字符串
+            status_str = TaskStatus.from_value(task.status)
             
             return {
                 'task_id': task.task_id,
                 'task_type': task.task_type,
-                'status': task.status,
+                'status': status_str,
                 'params': task.params,
                 'result': task.result,
                 'error_message': task.error_message,
@@ -262,10 +265,13 @@ class TaskManager:
             }
             
             for task in tasks:
+                # 将整数状态转换为字符串
+                status_str = TaskStatus.from_value(task.status)
+                
                 task_info = {
                     'task_id': task.task_id,
                     'task_type': task.task_type,
-                    'status': task.status,
+                    'status': status_str,
                     'result': task.result,
                     'error_message': task.error_message
                 }

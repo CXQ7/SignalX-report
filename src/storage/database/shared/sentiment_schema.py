@@ -7,12 +7,20 @@ from datetime import datetime
 from enum import Enum
 
 
-class TaskStatus(str, Enum):
+class TaskStatus(int, Enum):
     """任务状态枚举"""
-    PENDING = "pending"  # 待处理
-    PROCESSING = "processing"  # 处理中
-    SUCCESS = "success"  # 成功
-    FAILED = "failed"  # 失败
+    PENDING = 0  # 待处理
+    PROCESSING = 1  # 处理中
+    SUCCESS = 2  # 成功
+    FAILED = 3  # 失败
+    
+    @classmethod
+    def from_value(cls, value: int) -> str:
+        """将整数状态值转换为字符串"""
+        for status in cls:
+            if status.value == value:
+                return status.name.lower()
+        return "unknown"
 
 
 class TaskType(str, Enum):

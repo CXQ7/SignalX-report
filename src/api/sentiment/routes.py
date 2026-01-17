@@ -57,7 +57,7 @@ async def create_trend_chart(request: TrendChartRequest):
     try:
         task_id = await task_manager.create_task(
             task_type="trend_chart",
-            params=request.model_dump()
+            params=request.model_dump(mode='json')  # 使用 json 模式序列化，自动转换 datetime
         )
         return TaskResponse(
             task_id=task_id,
@@ -83,7 +83,7 @@ async def create_source_pie(request: SourcePieRequest):
     try:
         task_id = await task_manager.create_task(
             task_type="source_pie",
-            params=request.model_dump()
+            params=request.model_dump(mode='json')
         )
         return TaskResponse(
             task_id=task_id,
@@ -109,7 +109,7 @@ async def create_word_cloud(request: WordCloudRequest):
     try:
         task_id = await task_manager.create_task(
             task_type="word_cloud",
-            params=request.model_dump()
+            params=request.model_dump(mode='json')
         )
         return TaskResponse(
             task_id=task_id,
@@ -135,7 +135,7 @@ async def create_comprehensive_chart(request: ComprehensiveChartRequest):
     try:
         task_id = await task_manager.create_task(
             task_type="comprehensive_chart",
-            params=request.model_dump()
+            params=request.model_dump(mode='json')
         )
         return TaskResponse(
             task_id=task_id,
@@ -163,7 +163,7 @@ async def create_news_summary(request: NewsSummaryRequest):
     try:
         task_id = await task_manager.create_task(
             task_type="news_summary",
-            params=request.model_dump()
+            params=request.model_dump(mode='json')
         )
         return TaskResponse(
             task_id=task_id,
@@ -189,7 +189,7 @@ async def create_media_analysis(request: MediaAnalysisRequest):
     try:
         task_id = await task_manager.create_task(
             task_type="media_analysis",
-            params=request.model_dump()
+            params=request.model_dump(mode='json')
         )
         return TaskResponse(
             task_id=task_id,
@@ -215,7 +215,7 @@ async def create_keyword_summary(request: KeywordSummaryRequest):
     try:
         task_id = await task_manager.create_task(
             task_type="keyword_summary",
-            params=request.model_dump()
+            params=request.model_dump(mode='json')
         )
         return TaskResponse(
             task_id=task_id,
@@ -241,7 +241,7 @@ async def create_keyword_analysis(request: KeywordAnalysisRequest):
     try:
         task_id = await task_manager.create_task(
             task_type="keyword_analysis",
-            params=request.model_dump()
+            params=request.model_dump(mode='json')
         )
         return TaskResponse(
             task_id=task_id,
@@ -267,7 +267,7 @@ async def create_comprehensive_analysis(request: ComprehensiveAnalysisRequest):
     try:
         task_id = await task_manager.create_task(
             task_type="comprehensive_analysis",
-            params=request.model_dump()
+            params=request.model_dump(mode='json')
         )
         return TaskResponse(
             task_id=task_id,
@@ -294,7 +294,7 @@ async def create_report_summary(request: ReportSummaryRequest):
     try:
         task_id = await task_manager.create_task(
             task_type="report_summary",
-            params=request.model_dump()
+            params=request.model_dump(mode='json')
         )
         return TaskResponse(
             task_id=task_id,
