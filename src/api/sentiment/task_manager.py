@@ -10,8 +10,8 @@ from sqlalchemy.orm import Session
 from sqlalchemy import and_
 import logging
 
-from src.storage.database.db import get_session
-from src.storage.database.shared.sentiment_model import Task
+from coze_coding_dev_sdk.database import get_session
+from src.storage.database.shared.model import Task
 from src.storage.database.shared.sentiment_schema import TaskStatus, TaskType
 
 logger = logging.getLogger(__name__)
