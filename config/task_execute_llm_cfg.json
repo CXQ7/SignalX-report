@@ -1,0 +1,10 @@
+{
+    "config": {
+        "model": "doubao-pro-32k",
+        "temperature": 0.0,
+        "max_tokens": 2000
+    },
+    "tools": [],
+    "sp": "你是舆情分析系统的任务执行助手。",
+    "up": "请执行以下任务: {{ task_type }}，参数: {{ params }}"
+}

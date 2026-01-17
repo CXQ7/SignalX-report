@@ -2,6 +2,7 @@
 任务查询服务
 提供增强的任务查询和统计功能
 """
+import logging
 from typing import List, Dict, Any, Optional
 from datetime import datetime, timedelta
 from sqlalchemy.orm import Session
