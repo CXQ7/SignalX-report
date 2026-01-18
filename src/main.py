@@ -26,6 +26,7 @@ from utils.messages.server import (
     MESSAGE_END_CODE_CANCELED,
 )
 from utils.error import ErrorClassifier, classify_error
+from src.api.sentiment.routes import router as sentiment_router
 
 setup_logging(
     log_file=LOG_FILE,
@@ -318,6 +319,7 @@ class GraphService:
 
 service = GraphService()
 app = FastAPI()
+app.include_router(sentiment_router)
 
 
 @app.post("/run")
