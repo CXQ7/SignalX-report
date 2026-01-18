@@ -39,7 +39,7 @@ from src.api.sentiment.task_handlers import (
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/api/sentiment", tags=["舆情分析"])
+router = APIRouter(prefix="", tags=["舆情分析"])
 
 
 # ============ 图片生成API ============

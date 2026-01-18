@@ -154,7 +154,7 @@ docker run -d -p 8000:8000 --env-file .env sentiment-api
 创建 `docker-compose.yml`:
 
 ```yaml
-version: '3.8'
+version: "3.8"
 
 services:
   api:
@@ -166,7 +166,7 @@ services:
     depends_on:
       - db
       - redis
-  
+
   db:
     image: postgres:13
     environment:
@@ -175,7 +175,7 @@ services:
       - POSTGRES_PASSWORD=password
     volumes:
       - postgres_data:/var/lib/postgresql/data
-  
+
   redis:
     image: redis:6-alpine
     ports:
@@ -200,6 +200,7 @@ curl http://localhost:8000/health
 ```
 
 预期响应：
+
 ```json
 {
   "status": "healthy",
@@ -449,6 +450,26 @@ sudo systemctl restart sentiment-api
 
 # 如果使用Docker
 docker-compose restart api
+```
+
+## 故障排查
+
+### ModuleNotFoundError: No module named 'src'
+
+如果启动时遇到此错误，通常是因为 Python 无法找到项目根目录下的 `src` 包。请尝试在启动命令前设置 `PYTHONPATH`：
+
+```bash
+# Linux / macOS
+export PYTHONPATH=$PYTHONPATH:$(pwd)
+
+# Windows
+set PYTHONPATH=%PYTHONPATH%;%cd%
+```
+
+或者使用 `python -m` 方式启动模块：
+
+```bash
+python -m src.api.sentiment.app
 ```
 
 ## 联系支持
